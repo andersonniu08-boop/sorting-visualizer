@@ -1,0 +1,16 @@
+{
+  "name": "sorting-visualizer",
+  "type": "module",
+  "description": "Real-time sorting algorithm visualizer powered by Rust and WebAssembly",
+  "version": "0.1.0",
+  "files": [
+    "sorting_visualizer_bg.wasm",
+    "sorting_visualizer.js",
+    "sorting_visualizer.d.ts"
+  ],
+  "main": "sorting_visualizer.js",
+  "types": "sorting_visualizer.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sorting Visualizer</h1>
+            <span class="subtitle">Rust + WebAssembly</span>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="algorithm">Algorithm</label>
+                <select id="algorithm">
+                    <option value="bubble">Bubble Sort</option>
+                    <option value="insertion">Insertion Sort</option>
+                    <option value="selection">Selection Sort</option>
+                    <option value="merge">Merge Sort</option>
+                    <option value="quick">Quick Sort</option>
+                    <option value="heap">Heap Sort</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="speed">Speed</label>
+                <input type="range" id="speed" min="1" max="100" value="50">
+            </div>
+
+            <div class="control-group">
+                <label for="size">Array Size: <span id="size-value">50</span></label>
+                <input type="range" id="size" min="10" max="200" value="50">
+            </div>
+
+            <div class="button-group">
+                <button id="btn-shuffle">Shuffle</button>
+                <button id="btn-start" class="primary">Start</button>
+                <button id="btn-pause" disabled>Pause</button>
+                <button id="btn-resume" disabled>Resume</button>
+                <button id="btn-reset" disabled>Reset</button>
+            </div>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="visualizer"></canvas>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">Algorithm</span>
+                <span class="stat-value" id="stat-algorithm">Bubble Sort</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Comparisons</span>
+                <span class="stat-value" id="stat-comparisons">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Swaps/Sets</span>
+                <span class="stat-value" id="stat-mutations">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Time</span>
+                <span class="stat-value" id="stat-time">0.00s</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Array Size</span>
+                <span class="stat-value" id="stat-size">50</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Progress</span>
+                <span class="stat-value" id="stat-progress">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
